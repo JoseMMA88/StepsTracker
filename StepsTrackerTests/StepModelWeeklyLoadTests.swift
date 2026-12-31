@@ -3,6 +3,19 @@ import XCTest
 
 @MainActor
 final class StepModelWeeklyLoadTests: XCTestCase {
+    func testStartupLoadsStepsWhileNotificationSettingsArePending() async {
+        let settings = InMemoryGoalSettingsStore()
+        settings.hasRequestedHealthAccess = true
+        let notifications = NotificationSchedulerSpy()
+        notifications.delayStatus = true
+        let provider = StepDataProviderStub()
+        let model = StepModel(stepDataProvider: provider, settingsStore: settings,
+                              notificationScheduler: notifications)
+        for _ in 0..<100 where model.dataState == .loading { await Task.yield() }
+        XCTAssertEqual(model.dataState, .ready)
+        notifications.resumeStatus()
+    }
+
     func testFreshDashboardRequiresExplicitHealthPermissionRequest() {
         let provider = StepDataProviderStub()
         let model = makeModel(provider: provider, clock: TestClock(now: date(day: 26)))
@@ -165,6 +178,13 @@ final class StepDataProviderStub: StepDataProviding {
 
 @MainActor
 final class NotificationSchedulerSpy: NotificationScheduling {
+    var delayStatus = false
+    private var waiting: CheckedContinuation<Void, Never>?
+    func resumeStatus() {
+        delayStatus = false
+        waiting?.resume()
+        waiting = nil
+    }
     var requestedStatus: NotificationAuthorizationStatus = .authorized
     private var hasRequestedAuthorization = false
     private(set) var authorizationRequests = 0
@@ -172,7 +192,8 @@ final class NotificationSchedulerSpy: NotificationScheduling {
     private(set) var goalNotifications = 0
 
     func authorizationStatus() async -> NotificationAuthorizationStatus {
-        hasRequestedAuthorization ? requestedStatus : .notDetermined
+        if delayStatus { await withCheckedContinuation { waiting = $0 } }
+        return hasRequestedAuthorization ? requestedStatus : .notDetermined
     }
 
     func requestAuthorization() async -> NotificationAuthorizationStatus {

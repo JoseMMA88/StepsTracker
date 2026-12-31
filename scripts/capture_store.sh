@@ -25,7 +25,7 @@ for lang in es en; do
         if [[ "$tab" == week ]]; then flags=(-ShowWatchWeek); fi
         xcrun simctl launch --terminate-running-process "$device" "$bundle" \
             -AppleLanguages "($lang)" -AppleLocale "$locale" "${flags[@]}"
-        sleep "${CAPTURE_DELAY:-5}"
-        xcrun simctl io "$device" screenshot --type=jpeg "$dir/$index-$tab.jpg"
+        sleep "${CAPTURE_DELAY:-16}"
+        xcrun simctl io "$device" screenshot --display="${CAPTURE_DISPLAY:-primary}" --type=jpeg "$dir/$index-$tab.jpg"
     done
 done

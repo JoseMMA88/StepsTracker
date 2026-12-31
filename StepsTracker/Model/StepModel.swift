@@ -73,6 +73,9 @@ final class StepModel {
         Task { [weak self] in
             await self?.initializeDashboard()
         }
+        Task { [weak self] in
+            await self?.restoreNotificationStatus()
+        }
     }
 
     func progress() -> Double {
@@ -146,8 +149,8 @@ final class StepModel {
         do {
             try await stepDataProvider.requestAuthorization()
             settingsStore.hasRequestedHealthAccess = true
-            try await startObservingChangesIfNeeded()
             await refresh()
+            if dataState == .ready { try? await startObservingChangesIfNeeded() }
         } catch {
             dataState = state(for: error)
         }
@@ -254,19 +257,20 @@ final class StepModel {
         return interval
     }
 
-    private func initializeDashboard() async {
-        notificationAuthorizationStatus = await notificationScheduler.authorizationStatus()
+    private func restoreNotificationStatus() async {
+        let status = await notificationScheduler.authorizationStatus()
+        guard notificationAuthorizationStatus == .notDetermined else { return }
+        notificationAuthorizationStatus = status
         if isReminderEnabled && !notificationAuthorizationStatus.canScheduleNotifications {
             isReminderEnabled = false
             settingsStore.isReminderEnabled = false
         }
+    }
+
+    private func initializeDashboard() async {
         guard !stepDataProvider.requiresHealthAuthorization || settingsStore.hasRequestedHealthAccess else { return }
-        do {
-            try await startObservingChangesIfNeeded()
-            await refresh()
-        } catch {
-            dataState = state(for: error)
-        }
+        await refresh()
+        if dataState == .ready { try? await startObservingChangesIfNeeded() }
     }
 
     private func startObservingChangesIfNeeded() async throws {
