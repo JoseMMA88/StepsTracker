@@ -37,20 +37,4 @@ struct StatsCalculator {
             averageDailySteps: averageDailySteps(dailySteps: dailySteps)
         )
     }
-
-    static func averageDailySteps(weeklySteps: [Date: Int]) -> Int {
-        averageDailySteps(dailySteps: dailySteps(from: weeklySteps))
-    }
-
-    static func totalWeeklySteps(weeklySteps: [Date: Int]) -> Int {
-        totalWeeklySteps(dailySteps: dailySteps(from: weeklySteps))
-    }
-
-    static func bestDaySteps(weeklySteps: [Date: Int]) -> Int {
-        bestDaySteps(dailySteps: dailySteps(from: weeklySteps))
-    }
-
-    private static func dailySteps(from weeklySteps: [Date: Int]) -> [DailyStep] {
-        weeklySteps.map { DailyStep(date: $0.key, steps: $0.value) }
-    }
 }

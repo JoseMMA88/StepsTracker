@@ -2,6 +2,8 @@ import SwiftUI
 
 struct GoalsSectionView: View {
     @Environment(StepModel.self) private var stepModel
+    @Environment(\.appTheme) private var theme
+    @ScaledMetric private var presetWidth = 68
 
     private let goalPresets = [6_000, 8_000, 10_000, 12_000]
 
@@ -11,8 +13,8 @@ struct GoalsSectionView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Daily step goal")
                     Text(stepModel.goalSteps, format: .number)
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .font(.system(.title, design: .rounded, weight: .bold))
+                        .foregroundStyle(theme.accent)
                 }
             }
 
@@ -22,7 +24,7 @@ struct GoalsSectionView: View {
                     .foregroundStyle(.secondary)
 
                 LazyVGrid(
-                    columns: [GridItem(.adaptive(minimum: 72), spacing: 8)],
+                    columns: [GridItem(.adaptive(minimum: presetWidth), spacing: 8)],
                     alignment: .leading,
                     spacing: 8
                 ) {
@@ -46,11 +48,17 @@ struct GoalsSectionView: View {
             }
         } label: {
             Text(goal, format: .number)
-                .frame(maxWidth: .infinity)
+                .font(.subheadline.bold())
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(theme.accent.opacity(goal == stepModel.goalSteps ? 0.16 : 0.04), in: .rect(cornerRadius: 12))
+                .overlay {
+                    if goal == stepModel.goalSteps {
+                        RoundedRectangle(cornerRadius: 12).strokeBorder(theme.accent, lineWidth: 2)
+                    }
+                }
         }
-        .buttonStyle(.bordered)
-        .tint(goal == stepModel.goalSteps ? .accentColor : .secondary)
-        .controlSize(.small)
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(goal == stepModel.goalSteps ? .isSelected : [])
         .accessibilityLabel("Set daily goal to \(goal.formatted()) steps")
     }
 

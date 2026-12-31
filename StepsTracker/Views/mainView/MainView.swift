@@ -6,16 +6,15 @@ struct MainView: View {
     var body: some View {
         NavigationStack {
             dashboard
+                .background(Color(.systemGroupedBackground))
                 .navigationTitle("Today")
                 .navigationBarTitleDisplayMode(.large)
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
-                        refreshButton
+                        if stepModel.dataState == .ready {
+                            refreshButton
+                        }
                     }
-                }
-                .task {
-                    guard stepModel.dataState != .needsHealthPermission else { return }
-                    await stepModel.refresh()
                 }
         }
     }
@@ -40,27 +39,26 @@ struct MainView: View {
                 await stepModel.refresh()
             }
         case .ready:
-            if stepModel.todaySteps == 0 {
-                EmptyStepsView(
-                    isRefreshing: stepModel.isUpdating,
-                    onRefresh: { await stepModel.refresh() }
-                )
-            } else {
-                DashboardContent(
-                    steps: stepModel.todaySteps,
-                    goal: stepModel.goalSteps,
-                    isRefreshing: stepModel.isUpdating,
-                    onRefresh: { await stepModel.refresh() }
-                )
+            ScrollView {
+                ActivityColumns {
+                    DailyGoalView(
+                        steps: stepModel.todaySteps,
+                        goal: stepModel.goalSteps,
+                        progress: stepModel.progress()
+                    )
+                    RecentActivity(days: stepModel.dailySteps, goal: stepModel.goalSteps)
+                }
+                .frame(maxWidth: 1050)
+                .padding()
+                .frame(maxWidth: .infinity)
             }
+            .refreshable { await stepModel.refresh() }
         }
     }
 
     private var refreshButton: some View {
         Button {
-            Task {
-                await stepModel.refresh()
-            }
+            Task { await stepModel.refresh() }
         } label: {
             if stepModel.isUpdating {
                 ProgressView()
@@ -73,109 +71,60 @@ struct MainView: View {
     }
 }
 
-private struct DashboardContent: View {
-    let steps: Int
+private struct RecentActivity: View {
+    let days: [DailyStep]
     let goal: Int
-    let isRefreshing: Bool
-    let onRefresh: () async -> Void
-
-    private var progress: Double {
-        guard goal > 0 else { return 0 }
-        return min(max(Double(steps) / Double(goal), 0), 1)
-    }
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 24) {
-                TodayHeader()
-
-                StepProgressCard(
-                    steps: steps,
-                    goal: goal,
-                    progress: progress
-                )
-
-                DailyGoalView(steps: steps, goal: goal)
-            }
-            .frame(maxWidth: 620)
-            .padding(.horizontal)
-            .padding(.vertical, 24)
-            .frame(maxWidth: .infinity)
-        }
-        .refreshable {
-            await onRefresh()
-        }
-        .overlay(alignment: .top) {
-            if isRefreshing {
-                ProgressView()
-                    .padding(.top, 8)
-            }
-        }
-    }
-}
-
-private struct TodayHeader: View {
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(Date.now, format: .dateTime.weekday(.wide).month(.wide).day())
+        VStack(alignment: .leading, spacing: 16) {
+            Label("Last seven days", systemImage: "calendar")
                 .font(.headline)
-            Text("Your activity today")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(theme.accent)
+
+            HStack(alignment: .bottom, spacing: 6) {
+                ForEach(days) { day in
+                    dayBar(day)
+                }
+            }
+            .accessibilityElement(children: .contain)
+
+            Divider()
+            LabeledContent("Daily average") {
+                Text(StatsCalculator.averageDailySteps(dailySteps: days), format: .number)
+                    .font(.system(.title2, design: .rounded, weight: .bold))
+                    .foregroundStyle(.primary)
+            }
+            if days.last?.steps == 0 {
+                Text("If steps are missing, check your data and permissions in Health.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-private struct StepProgressCard: View {
-    let steps: Int
-    let goal: Int
-    let progress: Double
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private var hasReachedGoal: Bool {
-        steps >= goal
+        .activityPanel()
     }
 
-    private var accessibilitySummary: String {
-        let percentage = Int((progress * 100).rounded())
-        return "\(steps.formatted()) steps. \(percentage)% of your \(goal.formatted()) step goal."
-    }
-
-    var body: some View {
-        VStack(spacing: 20) {
-            ZStack {
-                Circle()
-                    .stroke(.quaternary, lineWidth: 16)
-
-                Circle()
-                    .trim(from: 0, to: progress)
-                    .stroke(
-                        hasReachedGoal ? Color.green : Color.accentColor,
-                        style: StrokeStyle(lineWidth: 16, lineCap: .round)
-                    )
-                    .rotationEffect(.degrees(-90))
-                    .animation(reduceMotion ? nil : .snappy, value: progress)
-
-                StepCounterView(steps: steps, progress: progress)
-            }
-            .frame(width: 220, height: 220)
-
-            Label {
-                Text(hasReachedGoal ? "Daily goal achieved" : "Keep moving at your pace")
-                    .font(.headline)
-            } icon: {
-                Image(systemName: hasReachedGoal ? "checkmark.circle.fill" : "figure.walk")
-                    .foregroundStyle(hasReachedGoal ? Color.green : .accentColor)
-            }
+    private func dayBar(_ day: DailyStep) -> some View {
+        let fraction = min(Double(day.steps) / Double(max(goal, 1)), 1)
+        let isToday = day.date == days.last?.date
+        return VStack(spacing: 8) {
+            Capsule()
+                .fill(theme.accent.opacity(0.10))
+                .frame(width: 14, height: 74)
+                .overlay(alignment: .bottom) {
+                    Capsule()
+                        .fill(isToday ? theme.accent : theme.companion)
+                        .frame(height: 74 * fraction)
+                }
+            Text(day.date, format: .dateTime.weekday(.narrow))
+                .font(.caption.bold())
+                .foregroundStyle(isToday ? theme.accent : .secondary)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
         .frame(maxWidth: .infinity)
-        .padding(24)
-        .background(.background, in: .rect(cornerRadius: 24))
-        .shadow(color: .primary.opacity(0.08), radius: 12, y: 6)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Daily steps")
-        .accessibilityValue(accessibilitySummary)
+        .accessibilityLabel(day.date.formatted(.dateTime.weekday(.wide).day().month()))
+        .accessibilityValue(String(localized: "\(day.steps) steps"))
     }
 }
 
@@ -202,7 +151,7 @@ private struct PermissionRequiredView: View {
         ContentUnavailableView {
             Label("Allow access to your steps", systemImage: "heart.text.square")
         } description: {
-            Text("StepsTracker reads step data from Health to show your daily progress and weekly activity. You can change this later in Settings.")
+            Text("Allow Steps On Track to read your steps and walking and running distance from Apple Health. You can change access in Health at any time.")
         } actions: {
             Button("Allow Health access") {
                 Task {
@@ -210,34 +159,6 @@ private struct PermissionRequiredView: View {
                 }
             }
             .buttonStyle(.borderedProminent)
-        }
-    }
-}
-
-private struct EmptyStepsView: View {
-    let isRefreshing: Bool
-    let onRefresh: () async -> Void
-
-    var body: some View {
-        ContentUnavailableView {
-            Label("No steps yet", systemImage: "figure.walk.motion")
-        } description: {
-            Text("Your steps will appear here once Health has recorded activity today.")
-        } actions: {
-            Button("Refresh") {
-                Task {
-                    await onRefresh()
-                }
-            }
-            .disabled(isRefreshing)
-        }
-        .refreshable {
-            await onRefresh()
-        }
-        .overlay {
-            if isRefreshing {
-                ProgressView()
-            }
         }
     }
 }

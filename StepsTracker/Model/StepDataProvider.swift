@@ -67,8 +67,12 @@ final class HealthKitStepDataProvider: StepDataProviding {
             throw StepDataProviderError.stepTypeUnavailable
         }
 
+        var types: Set<HKObjectType> = [stepType]
+        #if os(iOS)
+        types.insert(HKQuantityType(.distanceWalkingRunning))
+        #endif
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            healthStore.requestAuthorization(toShare: nil, read: [stepType]) { success, error in
+            healthStore.requestAuthorization(toShare: nil, read: types) { success, error in
                 if let error {
                     continuation.resume(throwing: StepDataProviderError.queryFailed(error.localizedDescription))
                     return

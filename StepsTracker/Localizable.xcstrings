@@ -1,6 +1,146 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Progress" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progreso"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apariencia"
+          }
+        }
+      }
+    },
+    "Mint" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menta"
+          }
+        }
+      }
+    },
+    "Indigo" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índigo"
+          }
+        }
+      }
+    },
+    "Sunset" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atardecer"
+          }
+        }
+      }
+    },
+    "Ocean" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Océano"
+          }
+        }
+      }
+    },
+    "Goal celebrations" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celebrar al alcanzar el objetivo"
+          }
+        }
+      }
+    },
+    "Walking and running distance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distancia andando y corriendo"
+          }
+        }
+      }
+    },
+    "Review Health access" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar el acceso a Salud"
+          }
+        }
+      }
+    },
+    "Steps On Track reads these measurements from Apple Health to show your progress. It does not share health data with third parties." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steps On Track lee estos datos de Salud de Apple para mostrar tu progreso. No comparte datos de salud con terceros."
+          }
+        }
+      }
+    },
+    "To change existing permissions, open Health, tap your profile and select Apps and Services." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para cambiar los permisos, abre Salud, toca tu perfil y selecciona Apps y servicios."
+          }
+        }
+      }
+    },
+    "Goal: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objetivo: %@"
+          }
+        }
+      }
+    },
+    "If steps are missing, check your data and permissions in Health." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si faltan pasos, revisa los datos y permisos en Salud."
+          }
+        }
+      }
+    },
+    "Allow Steps On Track to read your steps and walking and running distance from Apple Health. You can change access in Health at any time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que Steps On Track lea tus pasos y la distancia recorrida andando y corriendo. Puedes cambiar los permisos en Salud cuando quieras."
+          }
+        }
+      }
+    },
     "%@ left" : {
       "localizations" : {
         "es" : {

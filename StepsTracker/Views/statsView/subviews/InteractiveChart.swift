@@ -33,6 +33,7 @@ enum ChartSelectionResolver {
 }
 
 struct InteractiveChart: View {
+    @Environment(\.appTheme) private var theme
     let dailySteps: [DailyStep]
     let goal: Int
     let weekStart: Date
@@ -99,14 +100,14 @@ struct InteractiveChart: View {
 
                 if let selectedEntry {
                     RuleMark(x: .value("Selected day", selectedEntry.date, unit: .day))
-                        .foregroundStyle(Color.accentColor.opacity(0.45))
+                        .foregroundStyle(theme.accent.opacity(0.45))
                         .lineStyle(StrokeStyle(lineWidth: 1.5))
 
                     PointMark(
                         x: .value("Selected day", selectedEntry.date, unit: .day),
                         y: .value("Steps", selectedEntry.steps)
                     )
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(theme.accent)
                     .symbolSize(90)
                 }
             }
@@ -116,7 +117,7 @@ struct InteractiveChart: View {
             .chartXAxis {
                 AxisMarks(values: weekAxisDates) { value in
                     AxisGridLine().foregroundStyle(.quaternary)
-                    AxisValueLabel(format: .dateTime.weekday(.narrow))
+                    AxisValueLabel(format: .dateTime.weekday(.narrow), centered: true)
                 }
             }
             .chartYAxis {
@@ -150,12 +151,13 @@ struct InteractiveChart: View {
     }
 
     private func barColor(for entry: DailyStep) -> Color {
-        guard let selectedEntry else { return entry.steps >= goal ? .green : .accentColor }
-        return entry.id == selectedEntry.id ? .accentColor : .secondary.opacity(0.35)
+        guard let selectedEntry else { return entry.steps >= goal ? theme.accent : theme.companion }
+        return entry.id == selectedEntry.id ? theme.accent : .secondary.opacity(0.35)
     }
 }
 
 struct WeeklyAverageChart: View {
+    @Environment(\.appTheme) private var theme
     let summaries: [WeeklyStepSummary]
     @Binding var selectedWeekStart: Date?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -191,15 +193,24 @@ struct WeeklyAverageChart: View {
         VStack(alignment: .leading, spacing: 12) {
             Chart {
                 ForEach(summaries) { summary in
-                    LineMark(
-                        x: .value("Week", summary.weekStart, unit: .weekOfYear),
+                    AreaMark(
+                        x: .value("Week", summary.weekStart),
                         y: .value("Daily average", summary.averageDailySteps)
                     )
-                    .foregroundStyle(Color.accentColor)
-                    .interpolationMethod(.linear)
+                    .foregroundStyle(LinearGradient(
+                        colors: [theme.accent.opacity(0.23), theme.accent.opacity(0.01)],
+                        startPoint: .top, endPoint: .bottom
+                    ))
+
+                    LineMark(
+                        x: .value("Week", summary.weekStart),
+                        y: .value("Daily average", summary.averageDailySteps)
+                    )
+                    .foregroundStyle(theme.accent)
+                    .lineStyle(.init(lineWidth: 3, lineJoin: .round))
 
                     PointMark(
-                        x: .value("Week", summary.weekStart, unit: .weekOfYear),
+                        x: .value("Week", summary.weekStart),
                         y: .value("Daily average", summary.averageDailySteps)
                     )
                     .foregroundStyle(pointColor(for: summary))
@@ -207,8 +218,8 @@ struct WeeklyAverageChart: View {
                 }
 
                 if let selectedSummary {
-                    RuleMark(x: .value("Selected week", selectedSummary.weekStart, unit: .weekOfYear))
-                        .foregroundStyle(Color.accentColor.opacity(0.45))
+                    RuleMark(x: .value("Selected week", selectedSummary.weekStart))
+                        .foregroundStyle(theme.accent.opacity(0.45))
                         .lineStyle(StrokeStyle(lineWidth: 1.5))
                 }
             }
@@ -255,7 +266,7 @@ struct WeeklyAverageChart: View {
     }
 
     private func pointColor(for summary: WeeklyStepSummary) -> Color {
-        guard let selectedSummary else { return .accentColor }
-        return summary.id == selectedSummary.id ? .accentColor : .secondary.opacity(0.45)
+        guard let selectedSummary else { return theme.accent }
+        return summary.id == selectedSummary.id ? theme.accent : .secondary.opacity(0.45)
     }
 }

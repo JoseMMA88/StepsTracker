@@ -1,0 +1,13 @@
+"Loading steps" = "Cargando pasos";
+"Today" = "Hoy";
+"No steps available. Check access to steps in Health." = "Sin datos. Revisa el acceso a los pasos en Salud.";
+"Unable to load steps. Unlock your watch and try again." = "Error al cargar los pasos. Desbloquea el reloj e inténtalo de nuevo.";
+"Retry" = "Reintentar";
+"Goal: %@" = "Meta: %@";
+"%@ steps of %@" = "%@ pasos de %@";
+"Last 7 days" = "Últimos 7 días";
+"Daily avg: %@" = "Media: %@";
+"%@ steps" = "%@ pasos";
+"%@ / %@" = "%@ / %@";
+"Today's steps" = "Pasos de hoy";
+"See your steps and daily goal on your watch face." = "Consulta tus pasos y tu objetivo diario en la esfera del reloj.";

@@ -28,6 +28,20 @@ final class StepModelFetchTodayTests: XCTestCase {
         XCTAssertEqual(model.todaySteps, 70)
     }
 
+    func testCancellingInitialRefreshDoesNotLeaveDashboardLoading() async {
+        let provider = StepDataProviderStub()
+        let settings = InMemoryGoalSettingsStore()
+        settings.hasRequestedHealthAccess = true
+        let model = StepModel(enableSideEffects: false, stepDataProvider: provider, settingsStore: settings)
+        XCTAssertEqual(model.dataState, .loading)
+        let task = Task { await model.refresh() }
+        task.cancel()
+        await task.value
+        XCTAssertFalse(model.isUpdating)
+        await model.refresh()
+        XCTAssertEqual(model.dataState, .ready)
+    }
+
     func testRefreshKeepsPreviousSeriesWhenTheStepQueryFails() async {
         let clock = TestClock(now: date(day: 26))
         let provider = StepDataProviderStub()

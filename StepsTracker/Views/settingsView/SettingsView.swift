@@ -9,8 +9,9 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 GoalsSectionView()
+                AppearanceSection()
                 ReminderSectionView()
-                if stepModel.isUsingDemoData {
+                if stepModel.isUsingDemoData && !ProcessInfo.processInfo.arguments.contains("-storeScreenshots") {
                     DemoDataSectionView()
                 }
                 PrivacySectionView()
@@ -18,6 +19,45 @@ struct SettingsView: View {
                 AboutSectionView()
             }
             .navigationTitle("Settings")
+        }
+    }
+}
+
+private struct AppearanceSection: View {
+    @AppStorage("appTheme") private var theme: AppTheme = .mint
+    @AppStorage("celebrationsEnabled") private var celebrationsEnabled = true
+
+    var body: some View {
+        Section("Appearance") {
+            HStack(spacing: 8) {
+                ForEach(AppTheme.allCases, id: \.self) { option in
+                    Button {
+                        theme = option
+                    } label: {
+                        Circle()
+                            .fill(LinearGradient(
+                                colors: [option.glow, option.companion],
+                                startPoint: .topLeading, endPoint: .bottomTrailing
+                            ))
+                            .frame(width: 38, height: 38)
+                            .overlay {
+                                if theme == option {
+                                    Image(systemName: "checkmark")
+                                        .font(.body.bold())
+                                        .foregroundStyle(.white)
+                                        .padding(4)
+                                        .background(.black.opacity(0.65), in: .circle)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .contentShape(.rect)
+                    }
+                    .accessibilityLabel(option.name)
+                    .accessibilityAddTraits(theme == option ? .isSelected : [])
+                    .buttonStyle(.plain)
+                }
+            }
+            Toggle("Goal celebrations", isOn: $celebrationsEnabled)
         }
     }
 }
@@ -74,7 +114,9 @@ private struct ReminderSectionView: View {
                 Label("Notifications are turned off", systemImage: "bell.slash")
                     .foregroundStyle(.secondary)
                 Button("Open notification settings") {
-                    openURL(URL(string: UIApplication.openSettingsURLString)!)
+                    if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                        openURL(url)
+                    }
                 }
             }
         case .unavailable:

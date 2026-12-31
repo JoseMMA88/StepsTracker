@@ -6,20 +6,23 @@ struct StatsView: View {
     var body: some View {
         NavigationStack {
             content
+                .background(Color(.systemGroupedBackground))
                 .navigationTitle("Statistics")
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            Task { await stepModel.refresh() }
-                        } label: {
-                            Label("Refresh", systemImage: "arrow.clockwise")
+                        if stepModel.dataState == .ready {
+                            Button {
+                                Task { await stepModel.refresh() }
+                            } label: {
+                                if stepModel.isUpdating {
+                                    ProgressView()
+                                } else {
+                                    Label("Refresh", systemImage: "arrow.clockwise")
+                                }
+                            }
+                            .disabled(stepModel.isUpdating)
                         }
-                        .disabled(stepModel.isUpdating)
                     }
-                }
-                .task {
-                    guard stepModel.dataState != .needsHealthPermission else { return }
-                    await stepModel.refresh()
                 }
         }
     }
@@ -66,10 +69,20 @@ struct StatsView: View {
 private struct StatisticsHistoryView: View {
     let stepModel: StepModel
 
-    @State private var selectedWeek = Calendar.autoupdatingCurrent.dateInterval(of: .weekOfYear, for: .now)?.start ?? .now
+    @State private var previousWeek: Date?
     @State private var history: StepStatisticsHistory?
     @State private var errorMessage: String?
     @State private var isLoading = true
+    @State private var retry = 0
+
+    private struct HistoryRequest: Equatable {
+        let week: Date
+        let refreshing: Bool
+        let retry: Int
+        let recentDays: [DailyStep]
+    }
+
+    private var selectedWeek: Date { previousWeek ?? currentWeekStart }
 
     private var calendar: Calendar { .autoupdatingCurrent }
 
@@ -85,7 +98,7 @@ private struct StatisticsHistoryView: View {
                     weeklySummaries: history.weeklySummaries,
                     goal: stepModel.goalSteps,
                     weekStart: history.selectedWeekStart,
-                    isLoading: isLoading,
+                    isLoading: isLoading || stepModel.isUpdating,
                     canNavigateForward: selectedWeek < currentWeekStart,
                     onPreviousWeek: showPreviousWeek,
                     onNextWeek: showNextWeek,
@@ -98,7 +111,7 @@ private struct StatisticsHistoryView: View {
                     Text(errorMessage)
                 } actions: {
                     Button("Try again") {
-                        Task { await loadHistory() }
+                        retry += 1
                     }
                     .buttonStyle(.borderedProminent)
                 }
@@ -106,8 +119,25 @@ private struct StatisticsHistoryView: View {
                 ProgressView("Loading statistics")
             }
         }
-        .task(id: selectedWeek) {
+        .task(id: HistoryRequest(
+            week: selectedWeek,
+            refreshing: stepModel.isRefreshing,
+            retry: retry,
+            recentDays: stepModel.dailySteps
+        )) {
+            guard !stepModel.isRefreshing else { return }
             await loadHistory()
+        }
+        .alert("Unable to load statistics", isPresented: Binding(
+            get: { history != nil && errorMessage != nil },
+            set: { if !$0 { errorMessage = nil } }
+        )) {
+            Button("Try again") { retry += 1 }
+            Button("Done", role: .cancel) {
+                previousWeek = history?.selectedWeekStart
+            }
+        } message: {
+            Text(errorMessage ?? "")
         }
     }
 
@@ -127,24 +157,20 @@ private struct StatisticsHistoryView: View {
             guard !Task.isCancelled, selectedWeek == requestedWeek else { return }
             errorMessage = error.localizedDescription
             isLoading = false
-            if let history {
-                selectedWeek = history.selectedWeekStart
-            }
         }
     }
 
     private func showPreviousWeek() {
-        guard let previousWeek = calendar.date(byAdding: .weekOfYear, value: -1, to: selectedWeek) else { return }
-        selectedWeek = previousWeek
+        previousWeek = calendar.date(byAdding: .weekOfYear, value: -1, to: selectedWeek)
     }
 
     private func showNextWeek() {
         guard selectedWeek < currentWeekStart,
               let nextWeek = calendar.date(byAdding: .weekOfYear, value: 1, to: selectedWeek) else { return }
-        selectedWeek = min(nextWeek, currentWeekStart)
+        previousWeek = nextWeek < currentWeekStart ? nextWeek : nil
     }
 
     private func showCurrentWeek() {
-        selectedWeek = currentWeekStart
+        previousWeek = nil
     }
 }

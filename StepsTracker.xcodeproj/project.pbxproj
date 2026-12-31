@@ -6,6 +6,205 @@
 	objectVersion = 77;
 	objects = {
 
+		BA0000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "StepsTracker/en.lproj/InfoPlist.strings"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "StepsTracker/es.lproj/InfoPlist.strings"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000003 = {isa = PBXVariantGroup; children = (BA0000000000000000000001, BA0000000000000000000002,); name = InfoPlist.strings; sourceTree = "<group>"; };
+		BA0000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "Watch/en.lproj/InfoPlist.strings"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "Watch/es.lproj/InfoPlist.strings"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000006 = {isa = PBXVariantGroup; children = (BA0000000000000000000004, BA0000000000000000000005,); name = InfoPlist.strings; sourceTree = "<group>"; };
+		BA0000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "Watch/en.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "Watch/es.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000009 = {isa = PBXVariantGroup; children = (BA0000000000000000000007, BA0000000000000000000008,); name = Localizable.strings; sourceTree = "<group>"; };
+		BA000000000000000000000a = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StepsTracker/Core/GoalSync.swift"; sourceTree = SOURCE_ROOT; };
+		BA000000000000000000000b = {isa = PBXBuildFile; fileRef = BA000000000000000000000a; };
+		BA000000000000000000000c = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Widgets/WidgetWeek.swift"; sourceTree = SOURCE_ROOT; };
+		BA000000000000000000000d = {isa = PBXBuildFile; fileRef = BA000000000000000000000c; };
+		BA000000000000000000000e = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StepsTracker/Views/Theme.swift"; sourceTree = SOURCE_ROOT; };
+		BA000000000000000000000f = {isa = PBXBuildFile; fileRef = BA000000000000000000000e; };
+		BA0000000000000000000010 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StepsTracker/Model/GoalSettings.swift"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000011 = {isa = PBXBuildFile; fileRef = BA0000000000000000000010; };
+		BA0000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Insights/ActivityInsights.swift"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000013 = {isa = PBXBuildFile; fileRef = BA0000000000000000000012; };
+		BA0000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Insights/InsightsLoader.swift"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000015 = {isa = PBXBuildFile; fileRef = BA0000000000000000000014; };
+		BA0000000000000000000016 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Insights/InsightsView.swift"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000017 = {isa = PBXBuildFile; fileRef = BA0000000000000000000016; };
+		BA0000000000000000000018 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StepsTrackerTests/WidgetTests.swift"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000019 = {isa = PBXBuildFile; fileRef = BA0000000000000000000018; };
+		BA000000000000000000001a = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StepsTrackerTests/InsightsTests.swift"; sourceTree = SOURCE_ROOT; };
+		BA000000000000000000001b = {isa = PBXBuildFile; fileRef = BA000000000000000000001a; };
+		BA000000000000000000001c = {isa = PBXBuildFile; fileRef = BA0000000000000000000003; };
+		BA000000000000000000001d = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; path = StepsComplications.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA000000000000000000001e = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Complications/Info.plist"; sourceTree = SOURCE_ROOT; };
+		BA000000000000000000001f = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Complications/Complications.entitlements"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000020 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Complications/Complications.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 18;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Complications/Info.plist;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = josemalagon.es.StepsTracker.watchkitapp.complications;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "4";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks",);
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			}; };
+		BA0000000000000000000021 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Complications/Complications.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 18;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Complications/Info.plist;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = josemalagon.es.StepsTracker.watchkitapp.complications;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "4";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks",);
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			}; };
+		BA0000000000000000000022 = {isa = XCConfigurationList; buildConfigurations = (BA0000000000000000000020, BA0000000000000000000021,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		BA0000000000000000000023 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Complications/StepsComplication.swift"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000024 = {isa = PBXBuildFile; fileRef = BA0000000000000000000023; };
+		BA0000000000000000000025 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Watch/WatchData.swift"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000026 = {isa = PBXBuildFile; fileRef = BA0000000000000000000025; };
+		BA0000000000000000000027 = {isa = PBXBuildFile; fileRef = 148194432E6705D400F86D28; };
+		BA0000000000000000000028 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (BA0000000000000000000024, BA0000000000000000000026, BA0000000000000000000027,); runOnlyForDeploymentPostprocessing = 0; };
+		BA0000000000000000000029 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		BA000000000000000000002a = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "Watch/PrivacyInfo.xcprivacy"; sourceTree = SOURCE_ROOT; };
+		BA000000000000000000002b = {isa = PBXBuildFile; fileRef = BA000000000000000000002a; };
+		BA000000000000000000002c = {isa = PBXBuildFile; fileRef = BA0000000000000000000006; };
+		BA000000000000000000002d = {isa = PBXBuildFile; fileRef = BA0000000000000000000009; };
+		BA000000000000000000002e = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (BA000000000000000000002b, BA000000000000000000002c, BA000000000000000000002d,); runOnlyForDeploymentPostprocessing = 0; };
+		BA000000000000000000002f = {isa = PBXNativeTarget; buildConfigurationList = BA0000000000000000000022; buildPhases = (BA0000000000000000000028, BA0000000000000000000029, BA000000000000000000002e,); buildRules = (); dependencies = (); name = StepsComplications; productName = StepsComplications; productReference = BA000000000000000000001d; productType = "com.apple.product-type.app-extension"; };
+		BA0000000000000000000030 = {isa = PBXContainerItemProxy; containerPortal = 14BBE5A62DD6348C006E84A8; proxyType = 1; remoteGlobalIDString = BA000000000000000000002f; remoteInfo = StepsComplications; };
+		BA0000000000000000000031 = {isa = PBXTargetDependency; target = BA000000000000000000002f; targetProxy = BA0000000000000000000030; };
+		BA0000000000000000000032 = {isa = PBXBuildFile; fileRef = BA000000000000000000001d; settings = {ATTRIBUTES = (RemoveHeadersOnCopy,); }; };
+		BA0000000000000000000033 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (BA0000000000000000000032,); name = "Embed Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		BA0000000000000000000034 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = StepsWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA0000000000000000000035 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Watch/Info.plist"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000036 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Watch/Watch.entitlements"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000037 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Watch/Watch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 18;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Watch/Info.plist;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = josemalagon.es.StepsTracker.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "4";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks",);
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			}; };
+		BA0000000000000000000038 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Watch/Watch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 18;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Watch/Info.plist;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = josemalagon.es.StepsTracker.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "4";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks",);
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			}; };
+		BA0000000000000000000039 = {isa = XCConfigurationList; buildConfigurations = (BA0000000000000000000037, BA0000000000000000000038,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		BA000000000000000000003a = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Watch/WatchApp.swift"; sourceTree = SOURCE_ROOT; };
+		BA000000000000000000003b = {isa = PBXBuildFile; fileRef = BA000000000000000000003a; };
+		BA000000000000000000003c = {isa = PBXBuildFile; fileRef = BA0000000000000000000025; };
+		BA000000000000000000003d = {isa = PBXBuildFile; fileRef = 148194432E6705D400F86D28; };
+		BA000000000000000000003e = {isa = PBXBuildFile; fileRef = BA000000000000000000000a; };
+		BA000000000000000000003f = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (BA000000000000000000003b, BA000000000000000000003c, BA000000000000000000003d, BA000000000000000000003e,); runOnlyForDeploymentPostprocessing = 0; };
+		BA0000000000000000000040 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		BA0000000000000000000041 = {isa = PBXBuildFile; fileRef = BA000000000000000000002a; };
+		BA0000000000000000000042 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Watch/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000043 = {isa = PBXBuildFile; fileRef = BA0000000000000000000042; };
+		BA0000000000000000000044 = {isa = PBXBuildFile; fileRef = BA0000000000000000000006; };
+		BA0000000000000000000045 = {isa = PBXBuildFile; fileRef = BA0000000000000000000009; };
+		BA0000000000000000000046 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (BA0000000000000000000041, BA0000000000000000000043, BA0000000000000000000044, BA0000000000000000000045,); runOnlyForDeploymentPostprocessing = 0; };
+		BA0000000000000000000047 = {isa = PBXNativeTarget; buildConfigurationList = BA0000000000000000000039; buildPhases = (BA000000000000000000003f, BA0000000000000000000040, BA0000000000000000000046, BA0000000000000000000033,); buildRules = (); dependencies = (BA0000000000000000000031,); name = StepsWatch; productName = StepsWatch; productReference = BA0000000000000000000034; productType = "com.apple.product-type.application"; };
+		BA0000000000000000000048 = {isa = PBXContainerItemProxy; containerPortal = 14BBE5A62DD6348C006E84A8; proxyType = 1; remoteGlobalIDString = BA0000000000000000000047; remoteInfo = StepsWatch; };
+		BA0000000000000000000049 = {isa = PBXTargetDependency; target = BA0000000000000000000047; targetProxy = BA0000000000000000000048; };
+		BA000000000000000000004a = {isa = PBXBuildFile; fileRef = BA0000000000000000000034; settings = {ATTRIBUTES = (RemoveHeadersOnCopy,); }; };
+		BA000000000000000000004b = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = "$(CONTENTS_FOLDER_PATH)/Watch"; dstSubfolderSpec = 16; files = (BA000000000000000000004a,); name = "Embed Watch Content"; runOnlyForDeploymentPostprocessing = 0; };
+		BA000000000000000000004c = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; path = StepsWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA000000000000000000004d = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Widgets/Info.plist"; sourceTree = SOURCE_ROOT; };
+		BA000000000000000000004e = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Widgets/Widgets.entitlements"; sourceTree = SOURCE_ROOT; };
+		BA000000000000000000004f = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 18;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = josemalagon.es.StepsTracker.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks",);
+
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			}; };
+		BA0000000000000000000050 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 18;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = josemalagon.es.StepsTracker.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks",);
+
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			}; };
+		BA0000000000000000000051 = {isa = XCConfigurationList; buildConfigurations = (BA000000000000000000004f, BA0000000000000000000050,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		BA0000000000000000000052 = {isa = PBXBuildFile; fileRef = BA000000000000000000000c; };
+		BA0000000000000000000053 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Widgets/StepsWidget.swift"; sourceTree = SOURCE_ROOT; };
+		BA0000000000000000000054 = {isa = PBXBuildFile; fileRef = BA0000000000000000000053; };
+		BA0000000000000000000055 = {isa = PBXBuildFile; fileRef = 148194432E6705D400F86D28; };
+		BA0000000000000000000056 = {isa = PBXBuildFile; fileRef = BA000000000000000000000e; };
+		BA0000000000000000000057 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (BA0000000000000000000052, BA0000000000000000000054, BA0000000000000000000055, BA0000000000000000000056,); runOnlyForDeploymentPostprocessing = 0; };
+		BA0000000000000000000058 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		BA0000000000000000000059 = {isa = PBXBuildFile; fileRef = A1B2C3D42F00000100000002; };
+		BA000000000000000000005a = {isa = PBXBuildFile; fileRef = BA0000000000000000000003; };
+		BA000000000000000000005b = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (BA0000000000000000000059, BA000000000000000000005a,); runOnlyForDeploymentPostprocessing = 0; };
+		BA000000000000000000005c = {isa = PBXNativeTarget; buildConfigurationList = BA0000000000000000000051; buildPhases = (BA0000000000000000000057, BA0000000000000000000058, BA000000000000000000005b,); buildRules = (); dependencies = (); name = StepsWidgets; productName = StepsWidgets; productReference = BA000000000000000000004c; productType = "com.apple.product-type.app-extension"; };
+		BA000000000000000000005d = {isa = PBXContainerItemProxy; containerPortal = 14BBE5A62DD6348C006E84A8; proxyType = 1; remoteGlobalIDString = BA000000000000000000005c; remoteInfo = StepsWidgets; };
+		BA000000000000000000005e = {isa = PBXTargetDependency; target = BA000000000000000000005c; targetProxy = BA000000000000000000005d; };
+		BA000000000000000000005f = {isa = PBXBuildFile; fileRef = BA000000000000000000004c; settings = {ATTRIBUTES = (RemoveHeadersOnCopy,); }; };
+		BA0000000000000000000060 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (BA000000000000000000005f,); name = "Embed Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		BA0000000000000000000061 = {isa = PBXGroup; name = "Shared app components"; children = (BA0000000000000000000003, BA000000000000000000000a, BA000000000000000000000e, BA0000000000000000000010,); sourceTree = "<group>"; };
+		BA0000000000000000000062 = {isa = PBXGroup; name = "Watch"; children = (BA0000000000000000000006, BA0000000000000000000009, BA0000000000000000000025, BA000000000000000000002a, BA0000000000000000000035, BA0000000000000000000036, BA000000000000000000003a, BA0000000000000000000042,); sourceTree = "<group>"; };
+		BA0000000000000000000063 = {isa = PBXGroup; name = "Widgets"; children = (BA000000000000000000000c, BA000000000000000000004d, BA000000000000000000004e, BA0000000000000000000053,); sourceTree = "<group>"; };
+		BA0000000000000000000064 = {isa = PBXGroup; name = "Insights"; children = (BA0000000000000000000012, BA0000000000000000000014, BA0000000000000000000016,); sourceTree = "<group>"; };
+		BA0000000000000000000065 = {isa = PBXGroup; name = "Additional tests"; children = (BA0000000000000000000018, BA000000000000000000001a,); sourceTree = "<group>"; };
+		BA0000000000000000000066 = {isa = PBXGroup; name = "Complications"; children = (BA000000000000000000001e, BA000000000000000000001f, BA0000000000000000000023,); sourceTree = "<group>"; };
+
 /* Begin PBXBuildFile section */
 		A1B2C3D42F00000100000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F00000100000002 /* PrivacyInfo.xcprivacy */; };
 		1429F8E92E8164CA00E153A9 /* StepCounterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1429F8E82E8164CA00E153A9 /* StepCounterView.swift */; };
@@ -236,6 +435,7 @@
 			isa = PBXGroup;
 			children = (
 				1493B4C22E6700F200448945 /* StepsTracker */,
+				BA0000000000000000000061, BA0000000000000000000062, BA0000000000000000000063, BA0000000000000000000064, BA0000000000000000000065, BA0000000000000000000066,
 				1481943E2E6705B700F86D28 /* StepsTrackerTests */,
 				14CD16762E83FE1000A9B06B /* Products */,
 			);
@@ -245,6 +445,7 @@
 			isa = PBXGroup;
 			children = (
 				14CD16742E83FDF400A9B06B /* StepsTracker.app */,
+				BA000000000000000000001d, BA0000000000000000000034, BA000000000000000000004c,
 				14CD16752E83FDF400A9B06B /* StepsTrackerTests.xctest */,
 			);
 			path = Products;
@@ -288,10 +489,14 @@
 				14BBE5AA2DD6348C006E84A8 /* Sources */,
 				14BBE5AB2DD6348C006E84A8 /* Frameworks */,
 				14BBE5AC2DD6348C006E84A8 /* Resources */,
+				BA0000000000000000000060,
+				BA000000000000000000004b,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				BA000000000000000000005e,
+				BA0000000000000000000049,
 			);
 			name = StepsTracker;
 			packageProductDependencies = (
@@ -334,6 +539,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				BA000000000000000000002f, BA0000000000000000000047, BA000000000000000000005c,
 				14BBE5AD2DD6348C006E84A8 /* StepsTracker */,
 				1493B4E62E67014100448945 /* StepsTrackerTests */,
 			);
@@ -352,6 +558,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BA000000000000000000001c,
 				A1B2C3D42F00000100000001 /* PrivacyInfo.xcprivacy in Resources */,
 				1493B4C32E6700F200448945 /* Preview Assets.xcassets in Resources */,
 				1493B4C42E6700F200448945 /* Assets.xcassets in Resources */,
@@ -366,6 +573,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BA0000000000000000000019,
+				BA000000000000000000001b,
 				1481943F2E6705B700F86D28 /* StatsCalculatorTests.swift in Sources */,
 				148194402E6705B700F86D28 /* StepModelFetchTodayTests.swift in Sources */,
 				148194412E6705B700F86D28 /* StepModelProgressTests.swift in Sources */,
@@ -377,6 +586,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BA000000000000000000000b,
+				BA000000000000000000000d,
+				BA000000000000000000000f,
+				BA0000000000000000000011,
+				BA0000000000000000000013,
+				BA0000000000000000000015,
+				BA0000000000000000000017,
 				1493B4C72E6700F200448945 /* NotificationManager.swift in Sources */,
 				1429F8F32E8172E500E153A9 /* GoalsSectionView.swift in Sources */,
 				1429F8F92E8172E800E153A9 /* PrivacySectionView.swift in Sources */,
@@ -415,7 +631,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 18;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = josemalagon.es.StepsTrackerTests;
@@ -432,7 +648,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 18;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = josemalagon.es.StepsTrackerTests;
@@ -576,12 +792,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = StepsTracker/StepsTracker.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 18;
 				DEVELOPMENT_ASSET_PATHS = "\"StepsTracker/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StepsTracker/Info.plist;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "This app needs access to your step data to show your daily progress.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -591,7 +806,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = josemalagon.es.StepsTracker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -607,12 +822,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = StepsTracker/StepsTracker.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 18;
 				DEVELOPMENT_ASSET_PATHS = "\"StepsTracker/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StepsTracker/Info.plist;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "This app needs access to your step data to show your daily progress.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -622,7 +836,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = josemalagon.es.StepsTracker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

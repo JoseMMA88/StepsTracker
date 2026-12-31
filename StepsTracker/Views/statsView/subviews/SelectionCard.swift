@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SelectionCard: View {
+    @Environment(\.appTheme) private var theme
     let entry: DailyStep
     let goal: Int
     let onClear: () -> Void
@@ -14,9 +15,9 @@ struct SelectionCard: View {
             HStack(spacing: 16) {
                 Image(systemName: entry.steps >= goal ? "checkmark.circle.fill" : "figure.walk")
                     .font(.title2)
-                    .foregroundStyle(entry.steps >= goal ? Color.green : .accentColor)
+                    .foregroundStyle(entry.steps >= goal ? Color.green : theme.accent)
                     .frame(width: 44, height: 44)
-                    .background((entry.steps >= goal ? Color.green : .accentColor).opacity(0.12), in: Circle())
+                    .background((entry.steps >= goal ? Color.green : theme.accent).opacity(0.12), in: Circle())
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text(entry.date, format: .dateTime.weekday(.wide).month(.abbreviated).day())
@@ -46,18 +47,19 @@ struct SelectionCard: View {
             .accessibilityLabel("Clear selection")
         }
         .padding(16)
-        .background(.background, in: .rect(cornerRadius: 16))
-        .shadow(color: .primary.opacity(0.06), radius: 8, y: 4)
+        .background(theme.accent.opacity(0.08), in: .rect(cornerRadius: 16))
     }
 
     private var differenceText: String {
-        difference >= 0
+        if difference == 0 { return String(localized: "Daily goal achieved") }
+        return difference > 0
             ? String(localized: "\(difference) above your goal")
             : String(localized: "\(-difference) below your goal")
     }
 }
 
 struct WeeklySelectionCard: View {
+    @Environment(\.appTheme) private var theme
     let summary: WeeklyStepSummary
     let onClear: () -> Void
 
@@ -101,7 +103,7 @@ struct WeeklySelectionCard: View {
             .accessibilityLabel("Clear selection")
         }
         .padding(14)
-        .background(Color.accentColor.opacity(0.08), in: .rect(cornerRadius: 14))
+        .background(theme.accent.opacity(0.08), in: .rect(cornerRadius: 14))
     }
 
     @ViewBuilder

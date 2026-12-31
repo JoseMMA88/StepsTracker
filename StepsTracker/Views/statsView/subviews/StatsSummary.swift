@@ -20,7 +20,7 @@ struct StatsDashboard: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 16) {
                 WeekNavigator(
                     weekStart: weekStart,
                     isLoading: isLoading,
@@ -30,52 +30,50 @@ struct StatsDashboard: View {
                     onCurrentWeek: onCurrentWeek
                 )
 
-                ChartSection(title: "Daily steps") {
-                    VStack(alignment: .leading, spacing: 14) {
-                        InteractiveChart(
-                            dailySteps: dailySteps,
-                            goal: goal,
-                            weekStart: weekStart,
-                            selectedDate: $selectedDate
-                        )
+                ActivityColumns {
+                    ChartSection(title: "Daily steps") {
+                        VStack(alignment: .leading, spacing: 14) {
+                            InteractiveChart(
+                                dailySteps: dailySteps,
+                                goal: goal,
+                                weekStart: weekStart,
+                                selectedDate: $selectedDate
+                            )
 
-                        DaySelector(
-                            dailySteps: dailySteps,
-                            selectedDate: $selectedDate
-                        )
+                            DaySelector(
+                                dailySteps: dailySteps,
+                                selectedDate: $selectedDate
+                            )
 
-                        Group {
-                            if let selectedEntry {
-                                SelectionCard(
-                                    entry: selectedEntry,
-                                    goal: goal,
-                                    onClear: { selectedDate = nil }
-                                )
-                                .transition(reduceMotion ? .identity : .opacity.combined(with: .move(edge: .top)))
+                            Group {
+                                if let selectedEntry {
+                                    SelectionCard(
+                                        entry: selectedEntry,
+                                        goal: goal,
+                                        onClear: { selectedDate = nil }
+                                    )
+                                    .transition(reduceMotion ? .identity : .opacity.combined(with: .move(edge: .top)))
+                                }
                             }
+                            .animation(reduceMotion ? nil : .snappy, value: selectedEntry?.id)
                         }
-                        .animation(reduceMotion ? nil : .snappy, value: selectedEntry?.id)
                     }
-                }
 
-                StatsSummary(dailySteps: dailySteps)
-
-                ChartSection(title: "Daily average by week") {
-                    WeeklyAverageChart(
-                        summaries: weeklySummaries,
-                        selectedWeekStart: $selectedAverageWeek
-                    )
+                    VStack(spacing: 16) {
+                        StatsSummary(dailySteps: dailySteps)
+                        ChartSection(title: "Daily average by week") {
+                            WeeklyAverageChart(
+                                summaries: weeklySummaries,
+                                selectedWeekStart: $selectedAverageWeek
+                            )
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
                 }
             }
-            .frame(maxWidth: 720)
+            .frame(maxWidth: 1100)
             .padding()
             .frame(maxWidth: .infinity)
-        }
-        .onChange(of: dailySteps) { _, _ in
-            selectedDate = nil
-        }
-        .onChange(of: weeklySummaries) { _, _ in
-            selectedAverageWeek = nil
         }
         .onChange(of: weekStart) { _, _ in
             selectedDate = nil
@@ -97,47 +95,51 @@ private struct WeekNavigator: View {
     }
 
     var body: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: 8) {
             Button(action: onPreviousWeek) {
-                Label("Previous week", systemImage: "chevron.left")
+                Label("Previous week", systemImage: "chevron.backward")
                     .labelStyle(.iconOnly)
+                    .frame(width: 44, height: 44)
             }
             .disabled(isLoading)
-            .accessibilityLabel("Previous week")
 
-            Spacer(minLength: 0)
-
-            VStack(spacing: 4) {
-                Text(weekStart, format: .dateTime.month(.abbreviated).day())
+            VStack(spacing: 0) {
+                Text((weekStart..<weekEnd).formatted(.interval.day().month(.abbreviated).year()))
                     .font(.headline)
-                Text(weekEnd, format: .dateTime.month(.abbreviated).day())
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Button("This week", action: onCurrentWeek)
-                    .font(.caption.weight(.semibold))
-                    .disabled(isLoading || !canNavigateForward)
+                    .multilineTextAlignment(.center)
+                if isLoading {
+                    ProgressView().controlSize(.small)
+                } else if canNavigateForward {
+                    Button("This week", action: onCurrentWeek)
+                        .font(.subheadline.bold())
+                        .frame(minHeight: 44)
+                } else {
+                    Text("This week").font(.subheadline).foregroundStyle(.secondary)
+                }
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("Selected week")
-            .accessibilityValue("\(weekStart.formatted(.dateTime.month(.wide).day())) to \(weekEnd.formatted(.dateTime.month(.wide).day()))")
-
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity)
 
             Button(action: onNextWeek) {
-                Label("Next week", systemImage: "chevron.right")
+                Label("Next week", systemImage: "chevron.forward")
                     .labelStyle(.iconOnly)
+                    .frame(width: 44, height: 44)
             }
             .disabled(isLoading || !canNavigateForward)
-            .accessibilityLabel("Next week")
         }
-        .overlay(alignment: .bottom) {
-            if isLoading {
-                ProgressView()
-                    .controlSize(.small)
-                    .offset(y: 20)
-            }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .modifier(NavigatorStyle())
+    }
+}
+
+private struct NavigatorStyle: ViewModifier {
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.glassEffect(.regular, in: .rect(cornerRadius: 28))
+        } else {
+            content.background(.regularMaterial, in: .rect(cornerRadius: 28))
         }
-        .padding(.vertical, 4)
     }
 }
 
@@ -148,13 +150,10 @@ private struct ChartSection<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
-                .font(.headline)
-                .foregroundStyle(.secondary)
+                .font(.system(.title3, design: .rounded, weight: .bold))
             content
         }
-        .padding(16)
-        .background(.background, in: .rect(cornerRadius: 20))
-        .shadow(color: .primary.opacity(0.06), radius: 10, y: 5)
+        .activityPanel()
     }
 }
 
@@ -174,26 +173,19 @@ struct StatsSummary: View {
     }
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) {
-                summaryCards
-            }
-
-            VStack(spacing: 12) {
-                summaryCards
-            }
+        VStack(spacing: 12) {
+            StatisticCard(title: "Daily average", value: averageSteps, icon: "figure.walk")
+            Divider()
+            StatisticCard(title: "Weekly total", value: totalSteps, icon: "sum")
+            Divider()
+            StatisticCard(title: "Best day", value: bestDaySteps, icon: "star.fill")
         }
-    }
-
-    @ViewBuilder
-    private var summaryCards: some View {
-        StatisticCard(title: "Daily average", value: averageSteps, icon: "figure.walk")
-        StatisticCard(title: "Weekly total", value: totalSteps, icon: "sum")
-        StatisticCard(title: "Best day", value: bestDaySteps, icon: "star.fill")
+        .activityPanel()
     }
 }
 
 private struct DaySelector: View {
+    @Environment(\.appTheme) private var theme
     let dailySteps: [DailyStep]
     @Binding var selectedDate: Date?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -233,20 +225,21 @@ private struct DaySelector: View {
 
                 Text(entry.steps, format: .number.notation(.compactName))
                     .font(.caption2)
-                    .foregroundStyle(isSelected ? .white.opacity(0.9) : .secondary)
+                    .foregroundStyle(isSelected ? theme.accent : .secondary)
                     .monospacedDigit()
             }
-            .foregroundStyle(isSelected ? Color.white : .primary)
+            .foregroundStyle(isSelected ? theme.accent : .primary)
             .frame(minWidth: 50, minHeight: 54)
+            .padding(.vertical, 6)
             .padding(.horizontal, 4)
             .background(
-                isSelected ? Color.accentColor : Color.secondary.opacity(0.1),
+                isSelected ? theme.accent.opacity(0.12) : Color.secondary.opacity(0.07),
                 in: .rect(cornerRadius: 12)
             )
             .overlay {
-                if !isSelected {
+                if isSelected {
                     RoundedRectangle(cornerRadius: 12)
-                        .stroke(.quaternary, lineWidth: 1)
+                        .strokeBorder(theme.accent, lineWidth: 2)
                 }
             }
         }
@@ -262,25 +255,24 @@ private struct StatisticCard: View {
     let title: LocalizedStringKey
     let value: Int
     let icon: String
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.title3)
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(theme.accent)
 
-            Text(value, format: .number)
-                .font(.title2.weight(.bold))
-                .monospacedDigit()
-
-            Text(title)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+            LabeledContent {
+                Text(value, format: .number)
+                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    .monospacedDigit()
+                    .foregroundStyle(.primary)
+            } label: {
+                Text(title).foregroundStyle(.secondary)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(.background, in: .rect(cornerRadius: 16))
-        .shadow(color: .primary.opacity(0.06), radius: 8, y: 4)
         .accessibilityElement(children: .combine)
     }
 }
